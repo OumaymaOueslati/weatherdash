@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherDash 🌤</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🌈 WeatherDash</h1>
+    <p class="subtitle">✨ Ta météo en temps réel, partout dans le monde ✨</p>
+  </header>
+
+  <main>
+
+    <!-- Barre de recherche -->
+    <section class="search-section">
+      <input type="text" id="city-input" placeholder="🔍 Recherche une ville... ex: Paris, Tokyo, New York">
+      <button id="search-btn">🔎 Rechercher</button>
+      <button id="location-btn">📍 Ma position</button>
+    </section>
+
+    <!-- Message d'erreur -->
+    <div id="error-msg" class="hidden"></div>
+
+    <!-- Indicateur de chargement -->
+    <div id="loader" class="hidden">⏳ Chargement de la météo...</div>
+
+    <!-- Météo actuelle -->
+    <section id="current-weather" class="hidden">
+      <div class="weather-card">
+        <div class="weather-main">
+          <h2 id="city-name"></h2>
+          <p id="weather-desc"></p>
+          <div class="temp-row">
+            <span id="weather-emoji" style="font-size:3rem"></span>
+            <span id="temp"></span>
+            <button id="unit-toggle">🌡 Passer en °F</button>
+          </div>
+        </div>
+        <div class="weather-details">
+          <span class="detail-badge">💧 Humidité : <strong><span id="humidity"></span></strong></span>
+          <span class="detail-badge">💨 Vent : <strong><span id="wind"></span></strong></span>
+          <span class="detail-badge">🌡 Ressenti : <strong><span id="feels-like"></span></strong></span>
+        </div>
+        <button id="fav-btn">⭐ Ajouter aux favoris</button>
+      </div>
+    </section>
+
+    <!-- Prévisions 5 jours -->
+    <section id="forecast-section" class="hidden">
+      <h3>📅 Prévisions sur 5 jours</h3>
+      <div id="forecast-container"></div>
+    </section>
+
+    <!-- Historique et Favoris -->
+    <div class="side-sections">
+
+      <section id="history-section">
+        <h3>🕐 Recherches récentes</h3>
+        <ul id="history-list"></ul>
+      </section>
+
+      <section id="favorites-section">
+        <h3>⭐ Mes favoris</h3>
+        <ul id="favorites-list"></ul>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
